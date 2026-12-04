@@ -143,3 +143,20 @@ button{font:inherit;color:inherit}
 .art.logo{display:grid;place-items:center;padding:14px}
 .art.logo img{height:100%;max-width:100%;aspect-ratio:1;object-fit:contain;border-radius:22px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art.logo img{transform:scale(1.05) rotate(-2deg)}
+
+/* services */
+.svc{padding-block:clamp(72px,10vw,140px) clamp(40px,6vw,80px)}
+.svc-h{margin:14px 0 0;font-size:clamp(36px,7.5vw,112px)}
+.svc-h em{font-style:normal;color:var(--hot)}
+.svc-lead{margin:24px 0 0;max-width:34em;font-size:clamp(18px,2vw,22px);color:var(--mut)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:48px}
+.svc-card{display:flex;flex-direction:column;gap:10px;padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--ink2);transition:border-color .3s,transform .3s}
+.svc-card:hover{border-color:var(--hot);transform:translateY(-6px)}
+.svc-card h3{margin:0;font:800 clamp(20px,2.2vw,26px)/1.15 var(--disp);letter-spacing:-.03em}
+.svc-card p{margin:0;color:var(--mut);font-size:16px;line-height:1.55}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:16px 40px;margin:48px 0 40px;padding:0}
+.steps li{display:flex;align-items:center;gap:14px;font-size:17px}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--hot);color:var(--ink);font:800 16px var(--disp)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.btn.hot:hover{background:var(--paper);border-color:var(--paper)}
+.clead{margin:20px 0 0;max-width:30em;font-size:clamp(18px,2vw,24px);font-weight:500}

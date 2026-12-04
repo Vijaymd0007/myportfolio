@@ -17,6 +17,7 @@ export default function Contact() {
     <section className="contact" id="contact">
       <span className="mono" style={{ color: 'var(--ink)' }}>Say hello</span>
       <h2 className="disp" aria-label="Let's build something."><Letters text="Let's build" /><br /><Letters text="something." /></h2>
+      <p className="clead">Ready to take your business online? Send me a message and tell me what you need.</p>
       <div className="cta">
         <button className="btn" data-cursor="Copy" onClick={copy} {...mag}>{label}</button>
         <a className="btn o" href={LINKS.github} data-cursor="Open" {...mag}>GitHub</a>
