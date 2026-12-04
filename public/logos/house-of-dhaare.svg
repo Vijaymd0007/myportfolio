@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="House of Dhaare logo">
+<defs><clipPath id="c"><circle cx="256" cy="190" r="104"/></clipPath></defs>
+<rect width="512" height="512" rx="112" fill="#000"/>
+<circle cx="256" cy="190" r="112" fill="none" stroke="#D4AF37" stroke-width="3"/>
+<g clip-path="url(#c)" fill="none" stroke="#D4AF37" stroke-width="7" stroke-linecap="round">
+<path id="w" d="M130 150C180 90 220 230 270 170S350 120 390 160"/>
+<use href="#w" y="24"/><use href="#w" y="48"/><use href="#w" y="72"/><use href="#w" y="96"/>
+</g>
+<text x="256" y="350" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="9" fill="#D4AF37">HOUSE OF</text>
+<text x="256" y="412" text-anchor="middle" font-family="Georgia,serif" font-size="58" letter-spacing="8" fill="#F4EFE6">DHAARE</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Wealthies logo">
+<rect width="512" height="512" rx="112" fill="#005f73"/>
+<rect x="140" y="240" width="44" height="60" rx="10" fill="#F4F1EA"/>
+<rect x="206" y="196" width="44" height="104" rx="10" fill="#F4F1EA"/>
+<rect x="272" y="146" width="44" height="154" rx="10" fill="#F4F1EA"/>
+<circle cx="294" cy="102" r="24" fill="#E9C46A"/>
+<path d="M120 330h272" stroke="#E9C46A" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<text x="256" y="402" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="60" font-weight="700" letter-spacing="1" fill="#F4F1EA">wealthies</text>
+</svg>

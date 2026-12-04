@@ -1,15 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import useScrollFrame from '../hooks/useScrollFrame'
 import { PROJECTS } from '../data'
 import { FINE, REDUCED, clamp } from '../env'
-
-function Art({ kind }) {
-  const bars = useMemo(() => Array.from({ length: 12 }, () => ({ animationDelay: `${(-Math.random() * 2.2).toFixed(2)}s`, animationDuration: `${(1.4 + Math.random() * 1.6).toFixed(2)}s` })), [])
-  if (kind === 'rings') return <div className="art rings"><i /><i /><i /></div>
-  if (kind === 'bars') return <div className="art bars">{bars.map((s, i) => <i key={i} style={s} />)}</div>
-  if (kind === 'dots') return <div className="art dots"><i /></div>
-  return <div className="art orbit"><i /><i /></div>
-}
 
 function Card({ p, n }) {
   const tilt = FINE && !REDUCED ? {
@@ -21,10 +13,10 @@ function Card({ p, n }) {
     onPointerLeave: (e) => { e.currentTarget.style.transform = '' },
   } : {}
   return (
-    <a className="card" href="#work" data-cursor="View" {...tilt}>
-      <Art kind={p.art} />
+    <a className="card" href={p.url} target="_blank" rel="noopener noreferrer" data-cursor="Visit" {...tilt}>
+      <div className="art logo"><img src={`${import.meta.env.BASE_URL}logos/${p.logo}`} alt={`${p.title} logo`} /></div>
       <div>
-        <div className="cmeta"><span className="mono">{String(n).padStart(2, '0')}</span><span className={`pill${p.on ? ' on' : ''}`}>{p.status}</span></div>
+        <div className="cmeta"><span className="mono">{String(n).padStart(2, '0')}</span><span className="pill">{p.category}</span></div>
         <h3>{p.title}</h3>
         <p>{p.text}</p>
         <div className="tags">{p.tags.map((t, i) => <span className="pill" key={i}>{t}</span>)}</div>
