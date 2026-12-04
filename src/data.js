@@ -1,6 +1,9 @@
 // Replace every [placeholder] with your real details.
-export const EMAIL = '[Your email]'
-export const LINKS = { github: 'https://github.com/Vijaymd0007', linkedin: 'https://www.linkedin.com/' }
+export const EMAIL = 'vijaymd0007@gmail.com'
+export const PHONE = '+91 99801 23984'
+export const PHONE_TEL = '+919980123984'
+export const WHATSAPP = 'https://wa.me/919980123984'
+export const LINKS = { github: 'https://github.com/Vijaymd0007' }
 export const WORDS = ['VIJAY', 'CODE', 'SHIP']
 export const PHRASES = ['I build websites for businesses.', 'I turn ideas into online stores.', 'I ship things people use.', 'I fix what is slow.']
 export const MARQUEE = ['Web developer', '4+ years experience', 'Websites · Stores · Web apps']

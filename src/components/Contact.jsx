@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import useMagnet from '../hooks/useMagnet'
-import { EMAIL, LINKS } from '../data'
+import { EMAIL, PHONE, PHONE_TEL, WHATSAPP, LINKS } from '../data'
 
 const Letters = ({ text }) => text.split('').map((c, i) => (c === ' ' ? ' ' : <span className="ch" aria-hidden="true" key={i}>{c}</span>))
 
@@ -20,8 +20,9 @@ export default function Contact() {
       <p className="clead">Ready to take your business online? Send me a message and tell me what you need.</p>
       <div className="cta">
         <button className="btn" data-cursor="Copy" onClick={copy} {...mag}>{label}</button>
-        <a className="btn o" href={LINKS.github} data-cursor="Open" {...mag}>GitHub</a>
-        <a className="btn o" href={LINKS.linkedin} data-cursor="Open" {...mag}>LinkedIn</a>
+        <a className="btn o" href={WHATSAPP} target="_blank" rel="noopener noreferrer" data-cursor="Chat" {...mag}>WhatsApp</a>
+        <a className="btn o" href={`tel:${PHONE_TEL}`} data-cursor="Call" {...mag}>Call {PHONE}</a>
+        <a className="btn o" href={LINKS.github} target="_blank" rel="noopener noreferrer" data-cursor="Open" {...mag}>GitHub</a>
       </div>
     </section>
   )
