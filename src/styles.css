@@ -1,5 +1,5 @@
 /* Layout idea: a living particle name, then work that scrolls sideways, type that lights up as you read. */
-:root{--ink:#0B0B14;--ink2:#14141F;--line:#2A2A3C;--paper:#F3EFE6;--mut:#A8A8BC;--hot:#FF4D2E;--blue:#6C7BFF;
+:root{--ink:#0B0B14;--ink2:#14141F;--line:#2A2A3C;--paper:#F3EFE6;--mut:#A8A8BC;--hot:#E5651F;--blue:#6C7BFF;
 --disp:'Unbounded',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--g:clamp(16px,4vw,56px)}
 *{box-sizing:border-box}
 html{color-scheme:dark;background:var(--ink)}
@@ -64,7 +64,7 @@ button{font:inherit;color:inherit}
 .track{display:flex;gap:24px;padding-inline:var(--g);will-change:transform;width:max-content}
 .card{position:relative;flex:0 0 min(80vw,500px);height:min(58svh,500px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);border-radius:28px;background:var(--ink2);padding:24px;overflow:hidden;transition:border-color .3s,transform .2s;transform-style:preserve-3d}
 .card:hover{border-color:var(--hot)}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(255,77,46,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(229,101,31,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover::after{opacity:1}
 .art{position:relative;flex:1;margin:-8px -8px 18px;border-radius:18px;background:#0E0E18;overflow:hidden;min-height:0}
 .art i{position:absolute;display:block}

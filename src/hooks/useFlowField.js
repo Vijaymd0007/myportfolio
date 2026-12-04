@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { REDUCED } from '../env'
 
-const COL = ['rgba(243,239,230,.5)', 'rgba(108,123,255,.7)', 'rgba(255,77,46,.8)']
+const COL = ['rgba(243,239,230,.5)', 'rgba(108,123,255,.7)', 'rgba(229,101,31,.8)']
 
 // Streams of light follow a slow flow field and swirl around the pointer.
 export default function useFlowField(ref) {
