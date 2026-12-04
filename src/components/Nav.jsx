@@ -7,9 +7,17 @@ const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [time, setTime] = useState(() => fmt.format(new Date()))
+  const [installEvt, setInstallEvt] = useState(null)
   const openBtn = useRef(null), closeBtn = useRef(null), first = useRef(true)
 
   useEffect(() => { const id = setInterval(() => setTime(fmt.format(new Date())), 15000); return () => clearInterval(id) }, [])
+  useEffect(() => {
+    const before = (e) => { e.preventDefault(); setInstallEvt(e) }
+    const done = () => setInstallEvt(null)
+    addEventListener('beforeinstallprompt', before); addEventListener('appinstalled', done)
+    return () => { removeEventListener('beforeinstallprompt', before); removeEventListener('appinstalled', done) }
+  }, [])
+  const install = async () => { try { installEvt.prompt(); await installEvt.userChoice } catch {} setInstallEvt(null) }
   useEffect(() => {
     if (first.current) { first.current = false; return }
     open ? closeBtn.current.focus() : openBtn.current.focus()
@@ -26,6 +34,7 @@ export default function Nav() {
         <a className="logo" href="#top" onClick={jump('top')} aria-label="Vijay, back to top">VIJAY</a>
         <div className="nav-r">
           <span className="clock" aria-label="Local time in India">IST {time}</span>
+          {installEvt && <button className="mbtn" onClick={install}>Install app</button>}
           <button className="mbtn" ref={openBtn} onClick={() => setOpen(true)} aria-expanded={open} aria-controls="menu">Menu</button>
         </div>
       </header>
