@@ -1,11 +1,10 @@
 import { useCallback, useRef, useState } from 'react'
 import useScrollFrame from '../hooks/useScrollFrame'
 import Reveal from './Reveal'
-import { ABOUT, ABOUT_PLACEHOLDER } from '../data'
+import { ABOUT } from '../data'
 import { clamp } from '../env'
 
-const real = ABOUT.split(/\s+/), holder = ABOUT_PLACEHOLDER.split(/\s+/)
-const ALL = [...real.map((w) => ({ w })), ...holder.map((w) => ({ w, hl: true }))]
+const ALL = ABOUT.split(/\s+/).map((w) => ({ w, hl: /^(4\+|years)$/.test(w) }))
 
 // Words light up one by one as the paragraph scrolls through the screen.
 export default function About() {

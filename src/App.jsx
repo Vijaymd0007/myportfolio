@@ -7,7 +7,6 @@ import Marquee from './components/Marquee'
 import Work from './components/Work'
 import About from './components/About'
 import Stack from './components/Stack'
-import Log from './components/Log'
 import Contact from './components/Contact'
 import { go } from './components/go'
 
@@ -24,7 +23,6 @@ export default function App() {
         <Work />
         <About />
         <Stack />
-        <Log />
         <Contact />
       </main>
       <footer className="foot mono">
