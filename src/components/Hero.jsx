@@ -1,42 +1,37 @@
-import { useEffect, useRef, useState } from 'react'
-import useParticles from '../hooks/useParticles'
-import { WORDS, PHRASES } from '../data'
-import { REDUCED } from '../env'
-
-const GLYPHS = '!<>-_/[]{}=+*^?#'
+import { useRef } from 'react'
+import useFlowField from '../hooks/useFlowField'
+import useMagnet from '../hooks/useMagnet'
+import CodeWindow from './CodeWindow'
+import { ROLL } from '../data'
+import { go } from './go'
 
 export default function Hero() {
-  const canvas = useRef(null)
-  const api = useParticles(canvas, WORDS)
-  const [text, setText] = useState(PHRASES[0])
-
-  useEffect(() => {
-    if (REDUCED) return
-    let i = 0, raf
-    const scramble = (txt) => {
-      let f = 0; const n = 24
-      const step = () => {
-        let o = ''
-        for (let k = 0; k < txt.length; k++) o += k < (f / n) * txt.length || txt[k] === ' ' ? txt[k] : GLYPHS[(Math.random() * GLYPHS.length) | 0]
-        setText(o)
-        if (f++ < n) raf = requestAnimationFrame(step); else setText(txt)
-      }
-      step()
-    }
-    const id = setInterval(() => { i = (i + 1) % PHRASES.length; scramble(PHRASES[i]) }, 3800)
-    return () => { clearInterval(id); cancelAnimationFrame(raf) }
-  }, [])
-
+  const flow = useRef(null)
+  useFlowField(flow)
+  const mag = useMagnet()
+  const words = [...ROLL, ROLL[0]] // first word repeats so the roll loops without a jump
+  const jump = (id) => (e) => { e.preventDefault(); go(id) }
   return (
-    <section className="hero">
-      <div className="stage">
-        <canvas id="field" ref={canvas} onClick={() => api.current.next()} role="img" aria-label="Particles that form the name Vijay and react to your cursor or finger" />
+    <section className="hero" aria-label="Introduction">
+      <canvas id="flow" ref={flow} aria-hidden="true" />
+      <div className="hero-in">
+        <div>
+          <p className="mono up" style={{ margin: 0 }}>Vijay · web developer · 4+ years</p>
+          <h1 className="hl">
+            <span className="sr">I build websites, online stores, booking apps and web apps for businesses.</span>
+            <span className="ln" aria-hidden="true"><span style={{ '--d': 0 }}>I build</span></span>
+            <span className="ln" aria-hidden="true"><span className="roll" style={{ '--d': 1 }}><span className="roll-in">{words.map((w, i) => <span key={i}>{w}</span>)}</span></span></span>
+            <span className="ln" aria-hidden="true"><span style={{ '--d': 2 }}>for businesses.</span></span>
+          </h1>
+          <p className="hero-sub up">Fast websites, online stores and booking platforms that put your business one tap away from customers.</p>
+          <div className="cta up">
+            <a className="btn hot" href="#contact" data-cursor="Talk" onClick={jump('contact')} {...mag}>Get your business online →</a>
+            <a className="btn ghost" href="#work" data-cursor="View" onClick={jump('work')} {...mag}>See the work</a>
+          </div>
+        </div>
+        <div className="up"><CodeWindow /></div>
       </div>
-      <h1 className="sr">Vijay, software developer</h1>
-      <div className="hfoot pad">
-        <p className="say up">{text}</p>
-        <button className="morph up" data-cursor="Morph" onClick={() => api.current.next()}>Morph the name ↻</button>
-      </div>
+      <div className="scroll mono up"><i />Scroll</div>
     </section>
   )
 }

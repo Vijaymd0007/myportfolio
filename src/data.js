@@ -4,8 +4,7 @@ export const PHONE = '+91 99801 23984'
 export const PHONE_TEL = '+919980123984'
 export const WHATSAPP = 'https://wa.me/919980123984'
 export const LINKS = { github: 'https://github.com/Vijaymd0007' }
-export const WORDS = ['VIJAY', 'CODE', 'SHIP']
-export const PHRASES = ['I build websites for businesses.', 'I turn ideas into online stores.', 'I ship things people use.', 'I fix what is slow.']
+export const ROLL = ['websites', 'online stores', 'booking apps', 'web apps']
 export const MARQUEE = ['Web developer', '4+ years experience', 'Websites · Stores · Web apps']
 export const PROJECTS = [
   { logo: 'wealthies.svg', url: 'https://wealthies.in', category: 'Finance', title: 'Wealthies', text: 'Plain-language personal finance guidance for India: planning, savings, insurance, taxes and investments.', tags: ['wealthies.in', 'Web app'] },
@@ -24,3 +23,14 @@ export const SERVICES = [
   { title: 'Launch and upkeep', text: 'Deployment with Git and CI/CD (Jenkins), so updates go live safely and your site stays online.' },
 ]
 export const STEPS = ['Tell me what your business needs', 'I design and build it', 'You go live, one tap away for customers']
+// Typed out in the hero code window. Each segment is [text, colour class].
+export const CODE = [
+  [['const ', 'k'], ['vijay', 'v'], [' = {', 'p']],
+  [['  role', 'p'], [': ', 'p'], ["'web developer'", 's'], [',', 'p']],
+  [['  stack', 'p'], [': ', 'p'], ["['React','Node.js','Next.js']", 's'], [',', 'p']],
+  [['  builds', 'p'], [': ', 'p'], ["'websites, stores, apps'", 's'], [',', 'p']],
+  [['};', 'p']],
+  [],
+  [['vijay', 'v'], ['.', 'p'], ['launch', 'f'], ['(', 'p'], ['yourBusiness', 'k'], [')', 'p'], [';', 'p']],
+  [['// live on the web, one tap away', 'c']],
+]
